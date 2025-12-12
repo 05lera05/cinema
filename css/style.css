@@ -1,0 +1,449 @@
+/* Базовые настройки */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body.page {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background-color: #111111;
+  color: #ffffff;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px 20px 40px;
+}
+
+/* Header */
+
+.header {
+  background-color: #bd257f;
+  color: #ffffff;
+}
+
+.header__inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header__nav {
+  display: flex;
+  gap: 25px;
+}
+
+.header__link {
+  position: relative;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.header__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 2px;
+  background-color: #ffffff;
+  opacity: 0;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.header__link:hover::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.header__account {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.header__account-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Блок сеанса */
+
+.session {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-top: 24px;
+  margin-bottom: 24px;
+}
+
+.session__poster-wrap {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.session__poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.session__info {
+  flex-grow: 1;
+}
+
+.session__title {
+  margin: 0 0 10px;
+  font-size: 28px;
+}
+
+.session__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  color: #888888;
+  font-size: 14px;
+}
+
+.session__age {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  border: 1px solid #888888;
+  padding: 2px 8px;
+  font-size: 14px;
+  color: #ffffff;
+}
+
+/* Зал */
+
+.hall {
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+.hall__screen {
+  max-width: 500px;
+  margin: 0 auto 20px;
+}
+
+.hall__scheme {
+  max-width: 620px;
+  margin: 0 auto 20px;
+}
+
+/* Один ряд */
+
+.hall__row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.hall__row::before,
+.hall__row::after {
+  content: attr(data-row);
+  position: absolute;
+  font-size: 12px;
+  color: #999999;
+}
+
+.hall__row::before {
+  left: -18px;
+}
+
+.hall__row::after {
+  right: -18px;
+}
+
+/* Место */
+
+.seat {
+  width: 32px;
+  height: 32px;
+  border: none;
+  padding: 0;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  cursor: pointer;
+  transition: transform 0.12s ease-out;
+}
+
+.seat--free {
+  /* базовая картинка свободного места */
+  background-image: url("../img/seat-vip.svg");
+}
+
+.seat--comfort {
+  /* свободное комфорт-место */
+  background-image: url("../img/seat-comfort.svg");
+}
+
+.seat--taken {
+  background-image: url("../img/seat-taken.svg");
+  cursor: default;
+}
+
+.seat--selected {
+  background-image: url("../img/seat-selected.svg");
+}
+
+/* Ховеры */
+
+.seat--free:hover {
+  background-image: url("../img/seat-hover-ticket.svg");
+  transform: translateY(-1px);
+}
+
+.seat--selected:hover {
+  background-image: url("../img/seat-hover-selected.svg");
+  transform: translateY(-1px);
+}
+
+/* Легенда */
+
+.legend {
+  max-width: 620px;
+  margin: 16px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  justify-content: center;
+  font-size: 14px;
+  color: #bbbbbb;
+}
+
+.legend__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend__icon {
+  width: 32px;
+  height: 32px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+}
+
+.legend__icon--standard {
+  background-image: url("../img/seat-standard.svg");
+}
+
+.legend__icon--comfort {
+  background-image: url("../img/seat-comfort.svg");
+}
+
+.legend__icon--taken {
+  background-image: url("../img/seat-taken.svg");
+}
+
+.legend__icon--selected {
+  background-image: url("../img/seat-selected.svg");
+}
+
+/* Блок "Ваши места" */
+
+.tickets {
+  display: none;
+  max-width: 1000px;
+  margin: 20px auto 0;
+  background-color: #2b2b2b;
+  padding: 14px 20px 4px;
+}
+
+.tickets--visible {
+  display: block;
+}
+
+.tickets__title {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.tickets__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.tickets__row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 0;
+  border-top: 1px solid #3c3c3c;
+  font-size: 14px;
+}
+
+.tickets__row:first-child {
+  border-top: none;
+}
+
+.tickets__remove {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: #444444;
+  color: #ffffff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Кнопки действия */
+
+.actions {
+  max-width: 1000px;
+  margin: 20px auto 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.btn {
+  border-radius: 30px;
+  border: none;
+  padding: 10px 30px;
+  font-size: 14px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.btn--primary {
+  background-color: #bd257f;
+  color: #ffffff;
+}
+
+.btn--secondary {
+  background-color: #333333;
+  color: #ffffff;
+}
+
+.btn--disabled,
+.btn:disabled {
+  background-color: #d93c99;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Footer */
+
+.footer {
+  margin-top: 40px;
+  background-color: #181818;
+  padding: 14px 0;
+}
+
+.footer__inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.footer__btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  border: none;
+  background-color: #252525;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Overlay + модалки */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+  z-index: 10;
+}
+
+.overlay--visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 20;
+  transition: opacity 0.15s;
+}
+
+.modal--visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal__content {
+  max-width: 480px;
+  background-color: #ffffff;
+  color: #222222;
+  border-radius: 8px;
+  padding: 24px 24px 20px;
+  text-align: center;
+}
+
+.modal__title {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.modal__text {
+  margin: 0 0 18px;
+  font-size: 14px;
+}
+
+.modal__buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}

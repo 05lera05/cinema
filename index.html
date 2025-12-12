@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Очень странные дела 5 — выбор мест</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="page">
+  <header class="header">
+    <div class="header__inner">
+      <nav class="header__nav">
+        <a class="header__link" href="https:///">Кинотеатры</a>
+        <a class="header__link" href="https:///">Акции</a>
+        <a class="header__link" href="https:///">Мультикарта</a>
+      </nav>
+      <a class="header__account" href="https:///">
+        <span class="header__account-icon">
+          <!-- сюда можно вставить SVG из методички -->
+        </span>
+        <span class="header__account-text">Личный кабинет</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Блок с информацией о сеансе -->
+    <section class="session">
+      <div class="session__poster-wrap">
+        <img class="session__poster" src="img/poster.jpg" alt="Очень странные дела 5" />
+      </div>
+      <div class="session__info">
+        <h1 class="session__title">Очень странные дела 5</h1>
+        <div class="session__meta">
+          <span id="session-date" class="session__meta-item"></span>
+          <span id="session-time" class="session__meta-item"></span>
+          <span class="session__meta-item">Зал 6</span>
+          <span class="session__meta-item">2D</span>
+          <span class="session__age">18+</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Схема зала -->
+    <section class="hall">
+      <div class="hall__screen">
+        <img src="img/screen.svg" alt="Экран" />
+      </div>
+
+      <div class="hall__scheme" id="hall">
+        <!-- Ряды и места будут добавлены через JS -->
+      </div>
+
+      <!-- Легенда -->
+      <div class="legend">
+        <div class="legend__item">
+          <span class="legend__icon legend__icon--standard"></span>
+          <span>Место VIP 1350 ₽</span>
+        </div>
+        <div class="legend__item">
+          <span class="legend__icon legend__icon--taken"></span>
+          <span>Занято</span>
+        </div>
+        <div class="legend__item">
+          <span class="legend__icon legend__icon--selected"></span>
+          <span>Выбранное вами</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок "Ваши места" -->
+    <section class="tickets" id="tickets">
+      <h2 class="tickets__title">Ваши места</h2>
+      <div class="tickets__list" id="tickets-list">
+        <!-- Строки с выбранными местами добавляются через JS -->
+      </div>
+    </section>
+
+    <!-- Кнопки подтверждения -->
+    <section class="actions">
+      <button class="btn btn--secondary" id="buy-all-btn" type="button">
+        Выкупить весь зал
+      </button>
+      <button class="btn btn--primary btn--disabled" id="continue-btn" type="button" disabled>
+        Продолжить
+      </button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <a class="footer__btn" href="https:///">
+        <img src="img/vk.svg" alt="VK" />
+      </a>
+      <a class="footer__btn" href="https:///">
+        <img src="img/tg.svg" alt="OK" />
+      </a>
+    </div>
+  </footer>
+
+  <!-- Затемнение экрана -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Модалка про промежуток -->
+  <div class="modal" id="gap-modal">
+    <div class="modal__content">
+      <h2 class="modal__title">
+        Пожалуйста, выбирайте соседние места
+        или с промежутком не менее двух мест
+      </h2>
+      <button class="btn btn--primary" id="gap-modal-close" type="button">
+        Продолжить
+      </button>
+    </div>
+  </div>
+
+  <!-- Модалка "Выкупить весь зал" -->
+  <div class="modal" id="buy-all-modal">
+    <div class="modal__content">
+      <h2 class="modal__title">
+        Забронируйте весь зал целиком со скидкой!
+      </h2>
+      <p class="modal__text">
+        У вас есть возможность выкупить весь зал до начала сеанса. Выбирая
+        эту опцию, вы оплачиваете стоимость всех доступных мест в зале,
+        а остальные зрители не смогут оформить билеты на этот сеанс.
+      </p>
+      <div class="modal__buttons">
+        <button class="btn btn--primary" id="buy-all-continue" type="button">
+          Продолжить
+        </button>
+        <button class="btn btn--secondary" id="buy-all-cancel" type="button">
+          Отмена
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
